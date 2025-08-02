@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bidyut Swing Setup - Indian Stock Market Scanner</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="header__brand">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>Bidyut Swing Setup</h1>
+                </div>
+                <nav class="header__nav">
+                    <a href="#scanner" class="nav-link active">Scanner</a>
+                    <a href="#watchlist" class="nav-link">Watchlist</a>
+                    <a href="#alerts" class="nav-link">Alerts</a>
+                    <a href="#about" class="nav-link">About</a>
+                </nav>
+                <div class="market-status">
+                    <div class="status-indicator closed"></div>
+                    <span>Market Closed</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Scanner Section -->
+            <section id="scanner" class="scanner-section">
+                <div class="section-header">
+                    <h2>VCP Pattern Scanner - SmallCap & MidCap Stocks</h2>
+                    <p>Discover high-momentum stocks with Volatility Contraction Pattern near 52-week highs</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-container">
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="marketCapFilter">Market Cap</label>
+                            <select id="marketCapFilter" class="form-control">
+                                <option value="all">All</option>
+                                <option value="smallcap">SmallCap (&lt;5,000 Cr)</option>
+                                <option value="midcap">MidCap (5,000-20,000 Cr)</option>
+                                <option value="largecap">LargeCap (&gt;20,000 Cr)</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="sectorFilter">Sector</label>
+                            <select id="sectorFilter" class="form-control">
+                                <option value="all">All Sectors</option>
+                                <option value="automotive">Automotive</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="financial">Financial Services</option>
+                                <option value="paints">Paints</option>
+                                <option value="food">Food Delivery</option>
+                                <option value="travel">Travel & Tourism</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="vcpScoreFilter">Min VCP Score</label>
+                            <select id="vcpScoreFilter" class="form-control">
+                                <option value="0">All Scores</option>
+                                <option value="7">7.0+</option>
+                                <option value="8">8.0+</option>
+                                <option value="9">9.0+</option>
+                            </select>
+                        </div>
+                        <button class="btn btn--primary" id="refreshBtn">
+                            <i class="fas fa-sync-alt"></i>
+                            Refresh Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scanner Results -->
+                <div class="scanner-results">
+                    <div class="results-header">
+                        <h3>Scanner Results</h3>
+                        <div class="results-actions">
+                            <input type="text" id="searchInput" placeholder="Search stocks..." class="form-control search-input">
+                            <button class="btn btn--secondary" id="exportBtn">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="stocksTable" class="stocks-table">
+                            <thead>
+                                <tr>
+                                    <th data-sort="symbol">Symbol <i class="fas fa-sort"></i></th>
+                                    <th data-sort="name">Company Name <i class="fas fa-sort"></i></th>
+                                    <th data-sort="price">Price (₹) <i class="fas fa-sort"></i></th>
+                                    <th data-sort="change">Change (%) <i class="fas fa-sort"></i></th>
+                                    <th data-sort="marketCap">Market Cap (Cr) <i class="fas fa-sort"></i></th>
+                                    <th data-sort="distance">52W High Distance <i class="fas fa-sort"></i></th>
+                                    <th data-sort="vcpScore">VCP Score <i class="fas fa-sort"></i></th>
+                                    <th data-sort="volumeRatio">Volume Ratio <i class="fas fa-sort"></i></th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stocksTableBody">
+                                <!-- Dynamic content will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header" id="chatbotHeader">
+            <div class="chatbot-title">
+                <i class="fas fa-robot"></i>
+                Quick Financial Assistant
+            </div>
+            <div class="chatbot-controls">
+                <button class="chatbot-minimize" id="chatbotMinimize">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button class="chatbot-close" id="chatbotClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="chatbot-content" id="chatbotContent">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Hello! I'm your Quick Financial Assistant. Enter any Indian stock name to get comprehensive financial analysis including P&L, Balance Sheet, Cash Flow, Ratios, and Investor Sentiment.</p>
+                        <p><strong>Try:</strong> DIXON, BAJFINANCE, TATAMOTORS, or any NSE stock symbol</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Enter stock name (e.g., Reliance, TCS, HDFC Bank)" class="form-control">
+                <button class="btn btn--primary" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <button class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Market Timings</h4>
+                    <p>NSE/BSE: 9:15 AM - 3:30 PM IST</p>
+                    <p>Last Updated: <span id="lastUpdated">3:30 PM IST</span></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Disclaimer</h4>
+                    <p>This is for educational purposes only. Please consult your financial advisor before making investment decisions.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@bidyutswingsetup.com</p>
+                    <p>© 2025 Bidyut Swing Setup. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
